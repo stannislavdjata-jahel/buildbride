@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildBridge | Verified Contracts &amp; Skilled Contractors Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090D16',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            amberBuild: {
+              600: '#D97706',
+              500: '#F59E0B',
+              400: '#FBBF24',
+              100: '#FEF3C7',
+              50: '#FFFBEB',
+            },
+            emeraldTrust: {
+              600: '#059669',
+              500: '#10B981',
+              100: '#D1FAE5',
+              50: '#ECFDF5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-amberBuild-400 flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M4 17V9a4 4 0 014-4h8a4 4 0 014 4v8M8 17v-5m8 5v-5M3 12h18" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-extrabold text-navy-900 text-lg tracking-tight">Build<span class="text-amberBuild-600">Bridge</span></span>
+          <span class="hidden sm:block text-[11px] font-medium text-slate-500">Ghana Contracts Hub</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#featured-products" class="hover:text-navy-900 transition">Paid Products</a>
+        <a href="#contracts" class="hover:text-navy-900 transition">Browse Contracts</a>
+        <a href="#post-contract" class="hover:text-navy-900 transition">Post a Contract</a>
+        <a href="#how-it-works" class="hover:text-navy-900 transition">How It Works</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200" role="group" aria-label="Currency toggle">
+          <button type="button" id="curr-ghs-btn" onclick="setCurrency('GHS')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer">GHS</button>
+          <button type="button" id="curr-usd-btn" onclick="setCurrency('USD')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer">USD</button>
+        </div>
+        <a href="#post-contract" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amberBuild-600 hover:bg-amberBuild-500 text-white text-sm font-semibold transition shadow-sm">
+          Post a Job
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-4 space-y-2 shadow-lg">
+      <a href="#featured-products" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 mobile-link">Paid Products</a>
+      <a href="#contracts" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 mobile-link">Browse Contracts</a>
+      <a href="#post-contract" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 mobile-link">Post a Contract</a>
+      <a href="#how-it-works" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 mobile-link">How It Works</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-navy-900 text-white pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-3xl mx-auto">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amberBuild-400 text-xs sm:text-sm font-medium mb-6">
+            <span>Live Greater Accra &amp; Diaspora Projects &bull; 1 USD = <strong id="rate-badge">11.93</strong> GHS</span>
+            <span id="rate-meta" class="text-slate-300 text-xs">(default)</span>
+            <button type="button" onclick="window.updateBuildBridgeFxRate({ force: true })"
+              class="px-2 py-0.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer">
+              Sync FX Rate
+            </button>
+          </div>
+          <!-- SLA & Fast MoMo Strip -->
+          <div class="mb-6 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-200">
+            <span class="px-3 py-1 rounded-full bg-emeraldTrust-500/15 border border-emeraldTrust-400/30 text-emeraldTrust-100 font-medium">
+              ⚡ Typical WhatsApp desk response: under 15 mins (8am–8pm GMT)
+            </span>
+            <button type="button" onclick="copyMomoNumber()"
+              class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-amberBuild-300 font-semibold transition cursor-pointer">
+              Copy MoMo: +233 25 775 1026
+            </button>
+            <span id="momo-copy-toast" class="hidden text-emeraldTrust-300 font-semibold">Copied!</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Connecting Verified Contractors, Traders &amp; Suppliers with <span class="text-amberBuild-400">Real Contracts.</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Post construction, trade jobs, or bulk goods, food &amp; farm produce supply requests in Ghana—or bid on active local and diaspora contracts.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a href="#contracts" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amberBuild-500 hover:bg-amberBuild-400 text-navy-900 font-bold text-sm sm:text-base transition shadow-lg">
+              Browse Active Contracts
+            </a>
+            <a href="#post-contract" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition">
+              Post a Contract
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paid Customer Products Home Showcase Panel -->
+    <section id="featured-products" class="py-12 sm:py-16 bg-amberBuild-50/60 border-b border-amberBuild-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldTrust-100 text-emeraldTrust-700 text-xs font-bold uppercase tracking-wider">
+              Paid &amp; Featured Customer Panel
+            </span>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-900">
+              Verified Products, Commodities &amp; Farm Produce
+            </h2>
+            <p class="mt-1 text-sm sm:text-base text-slate-600 max-w-2xl">
+              Direct stock from customers who paid for featured placement. Request bulk quotes via WhatsApp or pin your own goods.
+            </p>
+          </div>
+          <button type="button" onclick="openFeatureProductModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberBuild-600 hover:bg-amberBuild-500 text-white text-sm font-bold shadow-sm transition cursor-pointer self-start lg:self-auto">
+            Feature Your Product
+          </button>
+        </div>
+
+        <div id="product-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+        <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <div id="pending-products-panel" class="hidden mt-8 p-5 rounded-2xl bg-white border border-amberBuild-300 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-navy-900 text-base">Your Pending Verification Submissions</h3>
+              <p class="text-xs text-slate-500">Queued locally until BuildBridge confirms your MoMo reference on WhatsApp.</p>
+            </div>
+            <span id="pending-products-count" class="px-2.5 py-1 rounded-full bg-amberBuild-100 text-amberBuild-800 text-xs font-bold self-start sm:self-auto">0 pending</span>
+          </div>
+          <div id="pending-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Contracts Board -->
+    <section id="contracts" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amberBuild-600">Live Marketplace</span>
+            <h2 class="mt-1 font-display text-2xl sm:text-4xl font-bold text-navy-900">Active Contracts Board</h2>
+            <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+              Showing <strong id="contracts-count" class="text-navy-900">0</strong> open contracts &bull; Viewing budgets in <strong id="active-currency-label" class="text-navy-900">GHS</strong>
+            </p>
+          </div>
+          <a href="#post-contract" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition self-start md:self-auto">
+            List a New Contract
+          </a>
+        </div>
+
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-8 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <div class="md:col-span-6 relative">
+              <input type="text" id="search-input" placeholder="Search by keyword, trade, or location (e.g., Tema, roof, rice)..."
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+            </div>
+            <div class="md:col-span-3">
+              <select id="category-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                <option value="All">All Trades &amp; Categories</option>
+                <option value="Goods & Commodities">Goods &amp; Commodities</option>
+                <option value="Food & Farm Produce">Food &amp; Farm Produce</option>
+                <option value="Masonry & Construction">Masonry &amp; Construction</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Carpentry & Roofing">Carpentry &amp; Roofing</option>
+                <option value="Painting & Tiling">Painting &amp; Tiling</option>
+                <option value="Welding & Fabrication">Welding &amp; Fabrication</option>
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <select id="origin-currency-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                <option value="All">All Funding Types</option>
+                <option value="GHS">Local Contracts (GHS)</option>
+                <option value="USD">Diaspora / Commercial (USD)</option>
+              </select>
+            </div>
+          </div>
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="contracts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <h3 class="font-bold text-navy-900 text-lg">No matching contracts found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try clearing your search or choosing a different trade filter.</p>
+          <button type="button" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post a Contract -->
+    <section id="post-contract" class="py-16 sm:py-24 bg-white border-y border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-amberBuild-600">For Homeowners, Businesses, Buyers &amp; Diaspora</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-navy-900">Post a Contract or Supply Request</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+            Client contact details stay locked behind payment verification until a contractor unlocks the lead.
+          </p>
+        </div>
+
+        <div class="bg-[#F8FAFC] p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+          <form id="post-contract-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2">
+                <label for="job-title" class="block text-sm font-semibold text-navy-900 mb-1.5">Job Title *</label>
+                <input type="text" id="job-title" required placeholder="e.g., Rewiring & Lighting for 3-Bedroom Apartment"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="job-category" class="block text-sm font-semibold text-navy-900 mb-1.5">Trade / Supply Category *</label>
+                <select id="job-category" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                  <option value="Goods & Commodities">Goods &amp; Commodities</option>
+                  <option value="Food & Farm Produce">Food &amp; Farm Produce</option>
+                  <option value="Masonry & Construction">Masonry &amp; Construction</option>
+                  <option value="Electrical">Electrical</option>
+                  <option value="Plumbing">Plumbing</option>
+                  <option value="Carpentry & Roofing">Carpentry &amp; Roofing</option>
+                  <option value="Painting & Tiling">Painting &amp; Tiling</option>
+                  <option value="Welding & Fabrication">Welding &amp; Fabrication</option>
+                </select>
+              </div>
+              <div>
+                <label for="job-location" class="block text-sm font-semibold text-navy-900 mb-1.5">Location (Area / City) *</label>
+                <input type="text" id="job-location" required placeholder="e.g., East Legon, Accra"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="job-currency" class="block text-sm font-semibold text-navy-900 mb-1.5">Contract Currency *</label>
+                <select id="job-currency" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                  <option value="GHS">GHS (Local Ghana Cedis)</option>
+                  <option value="USD">USD (Diaspora / Commercial)</option>
+                </select>
+              </div>
+              <div>
+                <label for="job-urgency" class="block text-sm font-semibold text-navy-900 mb-1.5">Urgency *</label>
+                <select id="job-urgency" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                  <option value="Open">Open (Standard Timeline)</option>
+                  <option value="Urgent">Urgent (Start ASAP)</option>
+                </select>
+              </div>
+              <div>
+                <label for="job-budget-min" class="block text-sm font-semibold text-navy-900 mb-1.5">Min Budget *</label>
+                <input type="number" id="job-budget-min" required min="1" placeholder="e.g., 5000"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="job-budget-max" class="block text-sm font-semibold text-navy-900 mb-1.5">Max Budget *</label>
+                <input type="number" id="job-budget-max" required min="1" placeholder="e.g., 8500"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="job-client-type" class="block text-sm font-semibold text-navy-900 mb-1.5">Client Type</label>
+                <select id="job-client-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500">
+                  <option value="Homeowner">Homeowner</option>
+                  <option value="Commercial">Commercial / Business</option>
+                  <option value="Diaspora Client">Diaspora Client (Abroad)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="job-description" class="block text-sm font-semibold text-navy-900 mb-1.5">Project Scope / Supply Details *</label>
+                <textarea id="job-description" rows="4" required placeholder="Describe the work needed or goods/produce required..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500"></textarea>
+              </div>
+              <div>
+                <label for="client-name" class="block text-sm font-semibold text-navy-900 mb-1.5">Your Name / Company *</label>
+                <input type="text" id="client-name" required placeholder="e.g., Kwame Boateng"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="client-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">WhatsApp / Phone Number *</label>
+                <input type="tel" id="client-phone" required placeholder="e.g., 024 000 0000"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="client-email" class="block text-sm font-semibold text-navy-900 mb-1.5">Email (Optional)</label>
+                <input type="email" id="client-email" placeholder="e.g., kwame@example.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+              <div>
+                <label for="job-exact-location" class="block text-sm font-semibold text-navy-900 mb-1.5">Exact Site / Pickup Address (Optional)</label>
+                <input type="text" id="job-exact-location" placeholder="e.g., Plot 14, Boundary Rd"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberBuild-500" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base transition shadow-md cursor-pointer">
+              Publish Contract to Board
+            </button>
+          </form>
+
+          <div id="post-success-box" class="hidden mt-6 p-5 rounded-2xl bg-emeraldTrust-50 border border-emeraldTrust-500/40">
+            <h3 class="font-bold text-navy-900 text-base">Contract Published Live!</h3>
+            <p class="text-sm text-slate-700 mt-1">Forward it to BuildBridge on WhatsApp so our team can verify it.</p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+              <a id="post-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldTrust-600 hover:bg-emeraldTrust-500 text-white text-center text-sm font-semibold transition">
+                Forward to BuildBridge WhatsApp
+              </a>
+              <a href="#contracts" class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-navy-900 text-center text-sm font-semibold transition">
+                View on Board
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works & Fees -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-navy-900 text-white p-7 sm:p-9 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amberBuild-400">Monetization Transparency</span>
+            <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold">Simple, Fair Connection Fees</h3>
+            <p class="mt-1.5 text-sm text-slate-300 max-w-xl">
+              Posting is free for clients. Contractors pay a small fee to unlock verified client contact details.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 shrink-0">
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 text-center">
+              <div class="text-xs text-slate-300">Client Posting</div>
+              <div class="mt-1 font-display text-xl font-extrabold text-emeraldTrust-500">FREE</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 text-center">
+              <div class="text-xs text-slate-300">Lead Unlock Fee</div>
+              <div id="fee-standard" class="mt-1 font-display text-xl font-extrabold text-amberBuild-400">GHS 50</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 text-center">
+              <div class="text-xs text-slate-300">Featured Pinning</div>
+              <div id="fee-featured" class="mt-1 font-display text-xl font-extrabold text-white">GHS 150</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <span class="font-display font-extrabold text-white text-xl">BuildBridge</span>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Greater Accra &amp; Diaspora Contracts &amp; Commodities Hub.</p>
+      </div>
+      <div class="text-sm space-y-1 text-slate-300">
+        <div>WhatsApp Desk: <a href="https://wa.me/233257751026" target="_blank" rel="noopener noreferrer" class="text-amberBuild-400 font-semibold hover:underline">+233 25 775 1026</a></div>
+        <div>Email: <strong class="text-white">hello@buildbridge.gh</strong></div>
+        <div class="pt-1">
+          <button type="button" onclick="openOperatorModal()" class="text-xs px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amberBuild-300 font-semibold transition cursor-pointer">
+            Operator Desk (PIN)
+          </button>
+        </div>
+        <div>&copy; <span id="year"></span> BuildBridge</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PIN-Gated Operator Desk Modal -->
+  <div id="operator-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm" onclick="closeOperatorModal()"></div>
+      <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10">
+        <div class="flex items-center justify-between px-6 py-4 bg-navy-900 text-white">
+          <div>
+            <h3 class="font-display font-bold text-lg">BuildBridge Operator Desk</h3>
+            <p class="text-xs text-slate-300">Quick replies, unlock codes, approvals &amp; JSON backup</p>
+          </div>
+          <button type="button" onclick="closeOperatorModal()" class="text-slate-300 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+        </div>
+
+        <div id="operator-lock-screen" class="p-6 space-y-4">
+          <label for="operator-pin-input" class="block text-sm font-semibold text-navy-900">Enter Operator PIN (Default: 2026)</label>
+          <div class="flex gap-2">
+            <input type="password" id="operator-pin-input" placeholder="••••" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="button" onclick="unlockOperatorDesk()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-amberBuild-600 text-white text-sm font-bold cursor-pointer">Unlock</button>
+          </div>
+          <p id="operator-pin-error" class="hidden text-xs font-semibold text-red-600">Incorrect PIN.</p>
+        </div>
+
+        <div id="operator-panel" class="hidden p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <h4 class="text-sm font-bold text-navy-900">1. Contract Status &amp; Unlock Code</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select id="op-contract-select" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"></select>
+              <select id="op-status-select" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs">
+                <option value="Open">Open</option>
+                <option value="Bids In">Bids In</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <button type="button" onclick="applyOperatorContractUpdate()" class="px-3 py-2 rounded-lg bg-navy-900 text-white text-xs font-bold cursor-pointer">Save &amp; Copy Code</button>
+            </div>
+            <p id="op-code-output" class="text-xs font-semibold text-emeraldTrust-700"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amberBuild-50 border border-amberBuild-200 space-y-2.5">
+            <h4 class="text-sm font-bold text-navy-900">2. Approve Pending Featured Products</h4>
+            <div id="op-pending-list" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h4 class="text-sm font-bold text-navy-900">3. One-Click WhatsApp Quick Replies</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button type="button" onclick="copyQuickReply('MoMo received! Your unlock code is BB-UNLOCK-2026. Open the contract modal to view client details.')" class="p-2.5 rounded-lg bg-white border border-slate-200 text-left hover:border-amberBuild-500 cursor-pointer">Copy: MoMo Confirmed</button>
+              <button type="button" onclick="copyQuickReply('Thanks for posting on BuildBridge! Please share photos or exact quantity so we can match you faster.')" class="p-2.5 rounded-lg bg-white border border-slate-200 text-left hover:border-amberBuild-500 cursor-pointer">Copy: Need More Specs</button>
+              <button type="button" onclick="copyQuickReply('We have shortlisted 3 contractors for your job and will confirm site-visit timing shortly.')" class="p-2.5 rounded-lg bg-white border border-slate-200 text-left hover:border-amberBuild-500 cursor-pointer">Copy: Shortlist Ready</button>
+              <button type="button" onclick="copyQuickReply('Update: This contract/lot is now closed. Check the live BuildBridge board for new openings.')" class="p-2.5 rounded-lg bg-white border border-slate-200 text-left hover:border-amberBuild-500 cursor-pointer">Copy: Closed / Filled</button>
+            </div>
+            <p id="op-reply-toast" class="hidden text-xs font-semibold text-emeraldTrust-700">Quick reply copied.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h4 class="text-sm font-bold text-navy-900">4. Backup &amp; Restore (JSON)</h4>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBuildBridgeBackup()" class="px-3.5 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold cursor-pointer">Export JSON</button>
+              <label class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-navy-900 text-xs font-semibold cursor-pointer">
+                Import JSON <input type="file" accept="application/json" onchange="importBuildBridgeBackup(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bid & Contact Unlock Modal -->
+  <div id="bid-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm" onclick="closeBidModal()"></div>
+      <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10">
+        <div class="flex items-start justify-between gap-4 p-5 sm:p-6 bg-navy-900 text-white">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-white/15 text-amberBuild-400 text-xs font-semibold"></span>
+              <span id="modal-urgency" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold"></h3>
+          </div>
+          <button type="button" onclick="closeBidModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white cursor-pointer" aria-label="Close modal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 max-h-[80vh] overflow-y-auto space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-slate-500">Location</span>
+              <strong id="modal-location" class="text-navy-900 font-semibold mt-0.5 block"></strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-slate-500">Client Type</span>
+              <strong id="modal-client-type" class="text-navy-900 font-semibold mt-0.5 block"></strong>
+            </div>
+            <div class="p-3 rounded-xl bg-amberBuild-50 border border-amberBuild-100">
+              <span class="block text-amberBuild-600 font-medium">Est. Budget</span>
+              <strong id="modal-budget" class="text-navy-900 font-bold mt-0.5 block"></strong>
+            </div>
+            <div class="p-3 rounded-xl bg-emeraldTrust-50 border border-emeraldTrust-100">
+              <span class="block text-emeraldTrust-600 font-medium">Lead Fee</span>
+              <strong id="modal-lead-fee" class="text-navy-900 font-bold mt-0.5 block"></strong>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-navy-900 mb-1">Project Scope</h4>
+            <p id="modal-description" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="mt-2 flex flex-wrap gap-4 text-xs text-slate-500">
+              <span>Posted: <strong id="modal-posted" class="text-slate-700"></strong></span>
+              <span>Deadline: <strong id="modal-deadline" class="text-slate-700"></strong></span>
+            </div>
+          </div>
+
+          <!-- Contact Gate -->
+          <div id="modal-contact-gate" class="rounded-2xl border border-amberBuild-200 bg-amberBuild-50/70 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div id="gate-icon-wrap" class="w-8 h-8 rounded-lg bg-amberBuild-100 text-amberBuild-600 flex items-center justify-center shrink-0">🔒</div>
+                <div>
+                  <h4 class="text-sm font-bold text-navy-900">Contact &amp; Client Details</h4>
+                  <p id="gate-status-subtitle" class="text-xs text-amberBuild-700 font-medium">Locked until connection fee payment is verified</p>
+                </div>
+              </div>
+              <span id="gate-status-badge" class="px-2.5 py-1 rounded-full bg-amberBuild-100 text-amberBuild-700 text-xs font-bold">Locked</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-slate-500">Client Name</span>
+                <strong id="gate-client-name" class="mt-0.5 block font-semibold text-slate-400 select-none blur-[2px]">•••••• ••••••</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-slate-500">Phone / WhatsApp</span>
+                <strong id="gate-client-phone" class="mt-0.5 block font-semibold text-slate-400 select-none blur-[2px]">+233 •• ••• ••••</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-slate-500">Email Address</span>
+                <strong id="gate-client-email" class="mt-0.5 block font-semibold text-slate-400 select-none blur-[2px]">••••••@••••.•••</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-slate-500">Exact Pickup / Site Address</span>
+                <strong id="gate-exact-location" class="mt-0.5 block font-semibold text-slate-400 select-none blur-[2px]">•••• •••••••, •••••</strong>
+              </div>
+            </div>
+
+            <div id="gate-unlock-steps" class="space-y-3 pt-2 border-t border-amberBuild-200/80">
+              <div class="p-3.5 rounded-xl bg-white border border-amberBuild-200 text-xs text-slate-700 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-navy-900">Step 1: Pay Connection Fee via MoMo</span>
+                  <span id="gate-fee-pill" class="px-2 py-0.5 rounded-md bg-navy-900 text-amberBuild-400 font-bold">GHS 50</span>
+                </div>
+                <p>Send <strong id="gate-fee-inline">GHS 50</strong> to <strong>+233 25 775 1026</strong> using ref <strong id="gate-contract-id">BB-101</strong>.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <span class="block text-xs font-bold text-navy-900">Step 2: Send MoMo Reference on WhatsApp</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" id="unlock-payer-name" placeholder="Your Full Name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <input type="tel" id="unlock-payer-phone" placeholder="Your WhatsApp / MoMo Number" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                </div>
+                <input type="text" id="unlock-momo-ref" placeholder="MoMo Transaction ID / Reference" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                <button type="button" onclick="sendPaymentVerificationWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldTrust-600 hover:bg-emeraldTrust-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                  Verify Payment &amp; Send Reference on WhatsApp
+                </button>
+                <p id="unlock-verify-error" class="hidden text-xs font-semibold text-red-600"></p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                <label for="unlock-code-input" class="block text-xs font-bold text-navy-900">Enter Unlock Code (Demo: BB-UNLOCK-2026)</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="unlock-code-input" placeholder="BB-UNLOCK-2026" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs uppercase font-semibold" />
+                  <button type="button" onclick="attemptUnlockContract()" class="px-5 py-2 rounded-lg bg-navy-900 hover:bg-amberBuild-600 text-white text-xs font-bold transition cursor-pointer">
+                    Unlock Contact
+                  </button>
+                </div>
+                <p id="unlock-code-feedback" class="hidden text-xs font-semibold"></p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <!-- Bid Form -->
+          <form id="bid-form" class="space-y-4">
+            <h4 id="modal-form-heading" class="text-base font-bold text-navy-900">Submit Your Bid</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input type="text" id="bid-name" required placeholder="Your Name / Company *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <input type="text" id="bid-trade" required placeholder="Your Trade / Supply Line *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <input type="tel" id="bid-phone" required placeholder="Your WhatsApp / Phone *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <input type="number" id="bid-quote" required min="1" placeholder="Proposed Quote (in active currency) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <input type="text" id="bid-timeline" required placeholder="Timeline / Delivery Days *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <textarea id="bid-pitch" rows="3" required placeholder="Brief experience or stock availability note *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="text-xs text-slate-500">Currency: <strong id="bid-curr-label">GHS</strong></div>
+            <button type="submit" id="bid-submit-btn" class="w-full py-3 px-5 rounded-xl bg-amberBuild-600 hover:bg-amberBuild-500 text-white font-bold text-sm transition cursor-pointer">
+              Generate WhatsApp Bid Message
+            </button>
+          </form>
+
+          <div id="bid-preview-box" class="hidden p-4 rounded-xl bg-slate-900 text-slate-100 space-y-3">
+            <pre id="bid-wa-text" class="text-xs whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="bid-copy-btn" class="flex-1 py-2 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold cursor-pointer">Copy Message</button>
+              <a id="bid-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-lg bg-emeraldTrust-600 hover:bg-emeraldTrust-500 text-white text-center text-xs font-semibold">Open WhatsApp</a>
+            </div>
+            <p id="bid-copy-feedback" class="hidden text-xs text-emeraldTrust-400 font-semibold">Copied to clipboard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Product Modal -->
+  <div id="feature-product-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm" onclick="closeFeatureProductModal()"></div>
+      <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10">
+        <div class="flex items-start justify-between gap-4 p-5 sm:p-6 bg-navy-900 text-white">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold">Feature Your Product on Home Panel</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Pin fee: <strong id="feature-fee-label" class="text-amberBuild-400">GHS 150</strong> via MoMo to +233 25 775 1026.</p>
+          </div>
+          <button type="button" onclick="closeFeatureProductModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white cursor-pointer" aria-label="Close modal">✕</button>
+        </div>
+
+        <form id="feature-product-form" class="p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" id="prod-name" required placeholder="Product / Commodity Name *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input type="url" id="prod-image" placeholder="Product Photo URL (optional — auto-generated if blank)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <select id="prod-category" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="Food & Farm Produce">Food &amp; Farm Produce</option>
+              <option value="Goods & Commodities">Goods &amp; Commodities</option>
+              <option value="Building Materials">Building Materials</option>
+            </select>
+            <input type="text" id="prod-location" required placeholder="Location / Region *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input type="number" id="prod-price" required min="1" placeholder="Unit Price *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <select id="prod-currency" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="GHS">GHS</option>
+              <option value="USD">USD</option>
+            </select>
+            <input type="text" id="prod-moq" required placeholder="MOQ / Unit (e.g., MOQ: 5 bags) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="prod-seller" required placeholder="Business / Seller Name *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="prod-momo-ref" required placeholder="MoMo Payment Reference *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="prod-unlock-code" placeholder="Optional instant code (BB-FEAT-2026)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-navy-900 hover:bg-amberBuild-600 text-white font-bold text-sm transition cursor-pointer">
+            Submit &amp; Send WhatsApp Receipt
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BUILDBRIDGE_WHATSAPP_NUMBER = '233257751026';
+    const FX_CACHE_KEY = 'buildbridge_fx_usd_ghs_v1';
+    const DEFAULT_USD_TO_GHS_RATE = 11.93;
+    let USD_TO_GHS_RATE = DEFAULT_USD_TO_GHS_RATE;
+
+    const CONNECTION_FEE_GHS = 50;
+    const FEATURED_PIN_FEE_GHS = 150;
+    const MASTER_UNLOCK_CODE = 'BB-UNLOCK-2026';
+    const FEATURE_UNLOCK_CODE = 'BB-FEAT-2026';
+
+    const CONTRACTS_STORAGE_KEY = 'buildbridge_contracts_v1';
+    const UNLOCKED_STORAGE_KEY = 'buildbridge_unlocked_contracts_v1';
+    const FEATURED_PRODUCTS_STORAGE_KEY = 'buildbridge_featured_products_v1';
+    const PENDING_PRODUCTS_STORAGE_KEY = 'buildbridge_pending_products_v1';
+    const OPERATOR_PIN = '2026';
+    let operatorUnlocked = false;
+
+    const CONTRACT_CATEGORIES = [
+      'All',
+      'Goods & Commodities',
+      'Food & Farm Produce',
+      'Masonry & Construction',
+      'Electrical',
+      'Plumbing',
+      'Carpentry & Roofing',
+      'Painting & Tiling',
+      'Welding & Fabrication'
+    ];
+    const SUPPLY_CATEGORIES = new Set(['Goods & Commodities', 'Food & Farm Produce']);
+    const PRODUCT_CATEGORIES = ['All', 'Food & Farm Produce', 'Goods & Commodities', 'Building Materials'];
+
+    const DEFAULT_CONTRACTS = [
+      {
+        id: 'BB-101',
+        title: 'Full Rewiring & DB Upgrade for 4-Bedroom House',
+        category: 'Electrical',
+        location: 'East Legon, Accra',
+        originalCurrency: 'GHS',
+        budgetMin: 9500,
+        budgetMax: 14000,
+        urgency: 'Urgent',
+        clientType: 'Homeowner',
+        posted: '2h ago',
+        deadline: '5 days',
+        status: 'Open',
+        description: 'Replace aging distribution board, run earthing, install LED fittings and surge protection.',
+        clientName: 'Samuel Mensah',
+        clientPhone: '+233 24 555 0112',
+        clientEmail: 'samuel.m@example.com',
+        exactLocation: 'House 18, Lagos Ave, East Legon'
+      },
+      {
+        id: 'BB-102',
+        title: '200 Bags of White Maize & Soya Supply',
+        category: 'Food & Farm Produce',
+        location: 'Tema Community 11',
+        originalCurrency: 'GHS',
+        budgetMin: 48000,
+        budgetMax: 56000,
+        urgency: 'Open',
+        clientType: 'Commercial',
+        posted: '5h ago',
+        deadline: '10 days',
+        status: 'Bids In',
+        description: 'Feed mill seeking dry, clean maize and soya with moisture report and delivery to Tema.',
+        clientName: 'Akosua Owusu',
+        clientPhone: '+233 20 555 0194',
+        clientEmail: 'procurement@feedhub.gh',
+        exactLocation: 'Warehouse 4, Comm. 11 Industrial Rd'
+      },
+      {
+        id: 'BB-103',
+        title: 'Diaspora Blockwork & Foundation Inspection',
+        category: 'Masonry & Construction',
+        location: 'Ashaiman / Lebanon',
+        originalCurrency: 'USD',
+        budgetMin: 2400,
+        budgetMax: 3800,
+        urgency: 'Urgent',
+        clientType: 'Diaspora Client',
+        posted: '1d ago',
+        deadline: '2 weeks',
+        status: 'Open',
+        description: 'Sandcrete blockwork up to lintel level with weekly video updates for UK-based owner.',
+        clientName: 'Kwesi Appiah',
+        clientPhone: '+44 7700 900412',
+        clientEmail: 'kwesi.appiah@example.com',
+        exactLocation: 'Plot 29, Lebanon Sector, Ashaiman'
+      }
+    ];
+
+    const DEFAULT_PAID_PRODUCTS = [
+      {
+        id: 'PRD-201',
+        name: 'Perfumed Local Jasmine Rice (25kg)',
+        category: 'Food & Farm Produce',
+        location: 'Ashaiman, Greater Accra',
+        originalCurrency: 'GHS',
+        price: 680,
+        moq: 'MOQ: 5 sacks',
+        seller: 'Afram Plains Agro',
+        stockStatus: 'In Stock',
+        image: 'https://placehold.co/600x360/0f172a/fbbf24?text=Jasmine+Rice+25kg'
+      },
+      {
+        id: 'PRD-202',
+        name: 'Grade-A Dried Cocoa & Shea Butter Blocks',
+        category: 'Goods & Commodities',
+        location: 'Kumasi / Export Ready',
+        originalCurrency: 'USD',
+        price: 240,
+        moq: 'MOQ: 20kg carton',
+        seller: 'Asante Commodities Ltd',
+        stockStatus: 'Export Ready',
+        image: 'https://placehold.co/600x360/1e293b/f59e0b?text=Cocoa+%26+Shea'
+      },
+      {
+        id: 'PRD-203',
+        name: 'Dangbe 42.5R Portland Cement (50kg)',
+        category: 'Building Materials',
+        location: 'Tema Industrial Area',
+        originalCurrency: 'GHS',
+        price: 112,
+        moq: 'MOQ: 50 bags',
+        seller: 'HarborSteel Depot',
+        stockStatus: 'Bulk Dispatch',
+        image: 'https://placehold.co/600x360/090d16/e2e8f0?text=Portland+Cement'
+      },
+      {
+        id: 'PRD-204',
+        name: 'Fresh Crate Tomatoes & Red Onions',
+        category: 'Food & Farm Produce',
+        location: 'Madina / Techiman Route',
+        originalCurrency: 'GHS',
+        price: 950,
+        moq: 'MOQ: 2 crates',
+        seller: 'GreenBasket Farms',
+        stockStatus: 'Fresh Harvest',
+        image: 'https://placehold.co/600x360/064e3b/d1fae5?text=Fresh+Produce'
+      }
+    ];
+
+    function safeReadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeWriteJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    let activeDisplayCurrency = 'GHS';
+    let activeCategory = 'All';
+    let activeProductCategory = 'All';
+    let selectedContract = null;
+
+    let contracts = safeReadJSON(CONTRACTS_STORAGE_KEY, DEFAULT_CONTRACTS);
+    let featuredProducts = safeReadJSON(FEATURED_PRODUCTS_STORAGE_KEY, DEFAULT_PAID_PRODUCTS);
+    let pendingProducts = safeReadJSON(PENDING_PRODUCTS_STORAGE_KEY, []);
+    let unlockedContractIds = new Set(safeReadJSON(UNLOCKED_STORAGE_KEY, []));
+
+    function convertAmount(amount, fromCurr, toCurr) {
+      const n = Number(amount) || 0;
+      if (fromCurr === toCurr) return n;
+      if (fromCurr === 'USD' && toCurr === 'GHS') return n * USD_TO_GHS_RATE;
+      return n / USD_TO_GHS_RATE;
+    }
+
+    function formatMoney(amount, currency) {
+      const val = Number(amount) || 0;
+      const formatted = val.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: currency === 'USD' ? 2 : 0
+      });
+      return currency === 'USD' ? `$${formatted}` : `GHS ${formatted}`;
+    }
+
+    function updateRateDisplay(labelText) {
+      const badge = document.getElementById('rate-badge');
+      const meta = document.getElementById('rate-meta');
+      if (badge) badge.textContent = USD_TO_GHS_RATE.toFixed(2);
+      if (meta && labelText) meta.textContent = `(${labelText})`;
+    }
+
+    function loadCachedFxRate() {
+      const cached = safeReadJSON(FX_CACHE_KEY, null);
+      if (cached && typeof cached.rate === 'number' && cached.rate > 0) {
+        USD_TO_GHS_RATE = cached.rate;
+        updateRateDisplay('cached');
+      } else {
+        updateRateDisplay('default');
+      }
+    }
+
+    window.updateBuildBridgeFxRate = async function (opts = {}) {
+      const cached = safeReadJSON(FX_CACHE_KEY, null);
+      const maxAgeMs = 6 * 60 * 60 * 1000;
+      if (!opts.force && cached && Date.now() - cached.updatedAt < maxAgeMs && cached.rate > 0) {
+        USD_TO_GHS_RATE = cached.rate;
+        updateRateDisplay('cached');
+        return USD_TO_GHS_RATE;
+      }
+
+      const endpoints = [
+        'https://api.frankfurter.app/latest?from=USD&to=GHS',
+        'https://open.er-api.com/v6/latest/USD'
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const rate = data?.rates?.GHS;
+          if (typeof rate === 'number' && rate > 1) {
+            USD_TO_GHS_RATE = rate;
+            safeWriteJSON(FX_CACHE_KEY, { rate, updatedAt: Date.now() });
+            updateRateDisplay('live');
+            refreshAllCurrencyDisplays();
+            return rate;
+          }
+        } catch {}
+      }
+
+      updateRateDisplay('default');
+      return USD_TO_GHS_RATE;
+    };
+
+    function refreshAllCurrencyDisplays() {
+      document.getElementById('active-currency-label').textContent = activeDisplayCurrency;
+      document.getElementById('fee-standard').textContent = formatMoney(convertAmount(CONNECTION_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+      document.getElementById('fee-featured').textContent = formatMoney(convertAmount(FEATURED_PIN_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+      renderFeaturedProducts();
+      renderContracts();
+      if (selectedContract && !document.getElementById('bid-modal').classList.contains('hidden')) {
+        openBidModal(selectedContract.id);
+      }
+    }
+
+    function setCurrency(curr) {
+      activeDisplayCurrency = curr;
+      const ghsBtn = document.getElementById('curr-ghs-btn');
+      const usdBtn = document.getElementById('curr-usd-btn');
+      if (curr === 'GHS') {
+        ghsBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
+        usdBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer';
+      } else {
+        usdBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
+        ghsBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer';
+      }
+      refreshAllCurrencyDisplays();
+    }
+
+    // Paid Products Panel
+    function renderProductFilterPills() {
+      const wrap = document.getElementById('product-filter-pills');
+      wrap.innerHTML = PRODUCT_CATEGORIES.map(cat => {
+        const active = cat === activeProductCategory;
+        return `<button type="button" onclick="selectProductCategory('${cat.replace(/'/g, "\\'")}')"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+            active ? 'bg-navy-900 text-white border-navy-900' : 'bg-white text-slate-600 border-amberBuild-200 hover:border-amberBuild-500'
+          }">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectProductCategory(cat) {
+      activeProductCategory = cat;
+      renderProductFilterPills();
+      renderFeaturedProducts();
+    }
+
+    function renderFeaturedProducts() {
+      const grid = document.getElementById('featured-products-grid');
+      const list = activeProductCategory === 'All'
+        ? featuredProducts
+        : featuredProducts.filter(p => p.category === activeProductCategory);
+
+      grid.innerHTML = list.map(p => {
+        const priceDisp = formatMoney(convertAmount(p.price, p.originalCurrency, activeDisplayCurrency), activeDisplayCurrency);
+        const fallbackImg = `https://placehold.co/600x360/0f172a/fbbf24?text=${encodeURIComponent(p.name.slice(0, 22))}`;
+        const imgSrc = p.image || fallbackImg;
+        const waText = encodeURIComponent(
+          `Hello BuildBridge! Quote request for paid product:\n• ${p.name} (${p.id})\n• Seller: ${p.seller}\n• Price: ${priceDisp} (${p.moq})`
+        );
+        return `
+          <article class="bg-white rounded-2xl border border-amberBuild-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="relative h-40 w-full bg-navy-900 overflow-hidden">
+                <img src="${imgSrc}" alt="${p.name}" loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallbackImg}';"
+                  class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-navy-950/80 text-amberBuild-400 text-[11px] font-bold backdrop-blur-sm">${p.category}</span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-emeraldTrust-600 text-white text-[11px] font-bold">${p.stockStatus || 'Paid'}</span>
+              </div>
+              <div class="p-4 pb-0">
+                <h3 class="font-display font-bold text-navy-900 text-base leading-snug">${p.name}</h3>
+                <p class="text-xs text-slate-500 mt-1">${p.seller} &bull; ${p.location}</p>
+                <p class="text-xs font-medium text-slate-600 mt-2">${p.moq}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-baseline justify-between">
+                <span class="font-display text-lg font-extrabold text-navy-900">${priceDisp}</span>
+                <span class="text-[11px] text-slate-400">${p.id}</span>
+              </div>
+              <a href="https://wa.me/${BUILDBRIDGE_WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                class="block w-full py-2.5 px-3.5 rounded-xl bg-emeraldTrust-600 hover:bg-emeraldTrust-500 text-white text-center text-xs sm:text-sm font-semibold transition">
+                Request via WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const panel = document.getElementById('pending-products-panel');
+      const listEl = document.getElementById('pending-products-list');
+      const countEl = document.getElementById('pending-products-count');
+      if (pendingProducts.length === 0) {
+        panel.classList.add('hidden');
+      } else {
+        panel.classList.remove('hidden');
+        countEl.textContent = `${pendingProducts.length} pending`;
+        listEl.innerHTML = pendingProducts.map(p => `
+          <div class="p-3.5 rounded-xl bg-amberBuild-50 border border-amberBuild-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-navy-900 text-sm truncate">${p.name}</div>
+              <div class="text-xs text-slate-600">${p.seller} &bull; Ref: <strong>${p.momoRef || 'N/A'}</strong></div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-amberBuild-200 text-navy-900 text-[11px] font-bold">Pending Review</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openFeatureProductModal() {
+      document.getElementById('feature-fee-label').textContent = formatMoney(convertAmount(FEATURED_PIN_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+      document.getElementById('feature-product-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeFeatureProductModal() {
+      document.getElementById('feature-product-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('feature-product-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const prodName = document.getElementById('prod-name').value.trim();
+      const item = {
+        id: `PRD-${Math.floor(300 + Math.random() * 699)}`,
+        name: prodName,
+        category: document.getElementById('prod-category').value,
+        location: document.getElementById('prod-location').value.trim(),
+        originalCurrency: document.getElementById('prod-currency').value,
+        price: Number(document.getElementById('prod-price').value),
+        moq: document.getElementById('prod-moq').value.trim(),
+        seller: document.getElementById('prod-seller').value.trim(),
+        stockStatus: 'Featured',
+        image: (document.getElementById('prod-image').value || '').trim() || `https://placehold.co/600x360/0f172a/fbbf24?text=${encodeURIComponent(prodName.slice(0, 22))}`,
+        momoRef: document.getElementById('prod-momo-ref').value.trim()
+      };
+      const code = (document.getElementById('prod-unlock-code').value || '').trim().toUpperCase();
+
+      if (code === FEATURE_UNLOCK_CODE) {
+        featuredProducts.unshift(item);
+        safeWriteJSON(FEATURED_PRODUCTS_STORAGE_KEY, featuredProducts);
+      } else {
+        pendingProducts.unshift(item);
+        safeWriteJSON(PENDING_PRODUCTS_STORAGE_KEY, pendingProducts);
+      }
+
+      renderFeaturedProducts();
+      closeFeatureProductModal();
+      this.reset();
+
+      const waMsg = encodeURIComponent(
+        `Hello BuildBridge! Featured product submission:\n• ${item.name} (${item.id})\n• Seller: ${item.seller}\n• Price: ${formatMoney(item.price, item.originalCurrency)}\n• MoMo Ref: ${item.momoRef}`
+      );
+      window.open(`https://wa.me/${BUILDBRIDGE_WHATSAPP_NUMBER}?text=${waMsg}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // Contracts Board
+    function renderCategoryPills() {
+      const wrap = document.getElementById('category-pills');
+      wrap.innerHTML = CONTRACT_CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+            active ? 'bg-navy-900 text-white border-navy-900' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-amberBuild-500'
+          }">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.getElementById('category-select').value = cat;
+      renderCategoryPills();
+      renderContracts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      document.getElementById('search-input').value = '';
+      document.getElementById('category-select').value = 'All';
+      document.getElementById('origin-currency-select').value = 'All';
+      renderCategoryPills();
+      renderContracts();
+    }
+
+    function renderContracts() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const origin = document.getElementById('origin-currency-select').value;
+
+      const filtered = contracts.filter(c => {
+        const matchCat = activeCategory === 'All' || c.category === activeCategory;
+        const matchOrigin = origin === 'All' || c.originalCurrency === origin;
+        const matchQ = !q || [c.title, c.category, c.location, c.description].some(v => (v || '').toLowerCase().includes(q));
+        return matchCat && matchOrigin && matchQ;
+      });
+
+      document.getElementById('contracts-count').textContent = filtered.length;
+      const grid = document.getElementById('contracts-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const feeDisp = formatMoney(convertAmount(CONNECTION_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+
+      grid.innerHTML = filtered.map(c => {
+        const minDisp = formatMoney(convertAmount(c.budgetMin, c.originalCurrency, activeDisplayCurrency), activeDisplayCurrency);
+        const maxDisp = formatMoney(convertAmount(c.budgetMax, c.originalCurrency, activeDisplayCurrency), activeDisplayCurrency);
+        const unlocked = unlockedContractIds.has(c.id);
+        const ctaLabel = SUPPLY_CATEGORIES.has(c.category) ? 'View & Send Supply Offer' : 'View & Submit Bid';
+        const badgeColor = c.urgency === 'Urgent' ? 'bg-red-100 text-red-700' : 'bg-emeraldTrust-100 text-emeraldTrust-700';
+        const statusLabel = c.status || 'Open';
+        const statusColor = statusLabel === 'Closed' ? 'bg-slate-200 text-slate-700'
+          : statusLabel === 'Assigned' ? 'bg-navy-900 text-amberBuild-400'
+          : statusLabel === 'Bids In' ? 'bg-amberBuild-100 text-amberBuild-800'
+          : 'bg-emeraldTrust-50 text-emeraldTrust-700';
+
+        const lockBadge = unlocked
+          ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldTrust-50 border border-emeraldTrust-200 text-emeraldTrust-700 text-[11px] font-semibold">Contact Unlocked &bull; Verified</div>`
+          : `<div class="inline-flex items-center justify-between gap-2 w-full px-2.5 py-1.5 rounded-lg bg-amberBuild-50 border border-amberBuild-200 text-amberBuild-800 text-[11px] font-semibold">
+               <span class="truncate">🔒 Client Identity Locked</span>
+               <span class="font-bold text-navy-900">${feeDisp}</span>
+             </div>`;
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amberBuild-400 transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-slate-100 text-navy-900 text-xs font-semibold">${c.category}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${statusLabel}</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${c.urgency}</span>
+              </div>
+              <h3 class="font-display font-bold text-navy-900 text-base">${c.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${c.location} &bull; ${c.clientType}</p>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">${c.description}</p>
+              <div class="mt-3">${lockBadge}</div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex items-end justify-between">
+                <div>
+                  <span class="block text-[11px] text-slate-500">Est. Budget (${c.originalCurrency})</span>
+                  <strong class="font-display text-lg font-extrabold text-navy-900">${minDisp} – ${maxDisp}</strong>
+                </div>
+                <span class="text-[11px] text-slate-400">${c.posted}</span>
+              </div>
+              <button type="button" onclick="openBidModal('${c.id}')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-amberBuild-600 text-white text-sm font-semibold transition cursor-pointer">
+                ${ctaLabel}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateModalContactGate(contract) {
+      const unlocked = unlockedContractIds.has(contract.id);
+      const feeDisp = formatMoney(convertAmount(CONNECTION_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+
+      document.getElementById('gate-fee-pill').textContent = feeDisp;
+      document.getElementById('gate-fee-inline').textContent = feeDisp;
+      document.getElementById('gate-contract-id').textContent = contract.id;
+
+      const gateBox = document.getElementById('modal-contact-gate');
+      const subtitle = document.getElementById('gate-status-subtitle');
+      const badge = document.getElementById('gate-status-badge');
+      const steps = document.getElementById('gate-unlock-steps');
+
+      const nameEl = document.getElementById('gate-client-name');
+      const phoneEl = document.getElementById('gate-client-phone');
+      const emailEl = document.getElementById('gate-client-email');
+      const locEl = document.getElementById('gate-exact-location');
+
+      if (unlocked) {
+        gateBox.className = 'rounded-2xl border border-emeraldTrust-200 bg-emeraldTrust-50/70 p-4 sm:p-5 space-y-4';
+        subtitle.textContent = 'Payment verified — full client contact details revealed';
+        badge.textContent = 'Unlocked';
+        badge.className = 'px-2.5 py-1 rounded-full bg-emeraldTrust-100 text-emeraldTrust-700 text-xs font-bold';
+        steps.classList.add('hidden');
+
+        [nameEl, phoneEl, emailEl, locEl].forEach(el => {
+          el.className = 'mt-0.5 block font-bold text-navy-900 select-text';
+        });
+        nameEl.textContent = contract.clientName;
+        phoneEl.textContent = contract.clientPhone;
+        emailEl.textContent = contract.clientEmail;
+        locEl.textContent = contract.exactLocation;
+      } else {
+        gateBox.className = 'rounded-2xl border border-amberBuild-200 bg-amberBuild-50/70 p-4 sm:p-5 space-y-4';
+        subtitle.textContent = 'Locked until connection fee payment is verified';
+        badge.textContent = 'Locked';
+        badge.className = 'px-2.5 py-1 rounded-full bg-amberBuild-100 text-amberBuild-700 text-xs font-bold';
+        steps.classList.remove('hidden');
+
+        [nameEl, phoneEl, emailEl, locEl].forEach(el => {
+          el.className = 'mt-0.5 block font-semibold text-slate-400 select-none blur-[2px]';
+        });
+        nameEl.textContent = '•••••• ••••••';
+        phoneEl.textContent = '+233 •• ••• ••••';
+        emailEl.textContent = '••••••@••••.•••';
+        locEl.textContent = '•••• •••••••, •••••';
+      }
+    }
+
+    function openBidModal(id) {
+      const c = contracts.find(item => item.id === id);
+      if (!c) return;
+      selectedContract = c;
+
+      const isSupply = SUPPLY_CATEGORIES.has(c.category);
+      const minDisp = formatMoney(convertAmount(c.budgetMin, c.originalCurrency, activeDisplayCurrency), activeDisplayCurrency);
+      const maxDisp = formatMoney(convertAmount(c.budgetMax, c.originalCurrency, activeDisplayCurrency), activeDisplayCurrency);
+      const feeDisp = formatMoney(convertAmount(CONNECTION_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+
+      document.getElementById('modal-category').textContent = c.category;
+      const urg = document.getElementById('modal-urgency');
+      urg.textContent = c.urgency;
+      urg.className = c.urgency === 'Urgent'
+        ? 'px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-200 text-xs font-semibold'
+        : 'px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200 text-xs font-semibold';
+
+      document.getElementById('modal-title').textContent = c.title;
+      document.getElementById('modal-location').textContent = c.location;
+      document.getElementById('modal-client-type').textContent = c.clientType;
+      document.getElementById('modal-budget').textContent = `${minDisp} – ${maxDisp}`;
+      document.getElementById('modal-lead-fee').textContent = feeDisp;
+      document.getElementById('modal-description').textContent = c.description;
+      document.getElementById('modal-posted').textContent = c.posted;
+      document.getElementById('modal-deadline').textContent = c.deadline;
+      document.getElementById('bid-curr-label').textContent = activeDisplayCurrency;
+      document.getElementById('modal-form-heading').textContent = isSupply ? 'Submit Your Supply Offer' : 'Submit Your Bid';
+      document.getElementById('bid-submit-btn').textContent = isSupply ? 'Generate WhatsApp Supply Offer' : 'Generate WhatsApp Bid Message';
+
+      document.getElementById('unlock-verify-error').classList.add('hidden');
+      document.getElementById('unlock-code-feedback').classList.add('hidden');
+      document.getElementById('bid-preview-box').classList.add('hidden');
+      updateModalContactGate(c);
+
+      document.getElementById('bid-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeBidModal() {
+      document.getElementById('bid-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function sendPaymentVerificationWhatsApp() {
+      if (!selectedContract) return;
+      const errEl = document.getElementById('unlock-verify-error');
+      const payerName = document.getElementById('unlock-payer-name').value.trim();
+      const payerPhone = document.getElementById('unlock-payer-phone').value.trim();
+      const momoRef = document.getElementById('unlock-momo-ref').value.trim();
+
+      if (!payerName || !payerPhone || !momoRef) {
+        errEl.textContent = 'Please fill in your name, phone, and MoMo reference.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const feeDisp = formatMoney(convertAmount(CONNECTION_FEE_GHS, 'GHS', activeDisplayCurrency), activeDisplayCurrency);
+      const msg = encodeURIComponent(
+        `Hello BuildBridge! Lead unlock request:\n• Contract: ${selectedContract.id}\n• Fee: ${feeDisp}\n• Payer: ${payerName} (${payerPhone})\n• MoMo Ref: ${momoRef}`
+      );
+      window.open(`https://wa.me/${BUILDBRIDGE_WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function attemptUnlockContract() {
+      if (!selectedContract) return;
+      const input = document.getElementById('unlock-code-input');
+      const feedback = document.getElementById('unlock-code-feedback');
+      const code = (input.value || '').trim().toUpperCase();
+      const expected = `${selectedContract.id}-PAID`.toUpperCase();
+
+      if (code === MASTER_UNLOCK_CODE || code === expected) {
+        unlockedContractIds.add(selectedContract.id);
+        safeWriteJSON(UNLOCKED_STORAGE_KEY, [...unlockedContractIds]);
+        updateModalContactGate(selectedContract);
+        renderContracts();
+        input.value = '';
+        feedback.textContent = 'Unlocked! Contact details are now visible above.';
+        feedback.className = 'text-xs font-semibold text-emeraldTrust-600';
+        feedback.classList.remove('hidden');
+      } else {
+        feedback.textContent = 'Invalid unlock code. Confirm your MoMo reference on WhatsApp.';
+        feedback.className = 'text-xs font-semibold text-red-600';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('bid-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!selectedContract) return;
+      const label = SUPPLY_CATEGORIES.has(selectedContract.category) ? 'Supply Offer' : 'Bid';
+      const waMsg =
+        `Hello BuildBridge! ${label} for ${selectedContract.id} (${selectedContract.title}):\n` +
+        `• Applicant: ${document.getElementById('bid-name').value.trim()} (${document.getElementById('bid-trade').value.trim()})\n` +
+        `• Phone: ${document.getElementById('bid-phone').value.trim()}\n` +
+        `• Quote: ${activeDisplayCurrency} ${document.getElementById('bid-quote').value.trim()}\n` +
+        `• Timeline: ${document.getElementById('bid-timeline').value.trim()}\n` +
+        `• Note: ${document.getElementById('bid-pitch').value.trim()}`;
+
+      document.getElementById('bid-wa-text').textContent = waMsg;
+      document.getElementById('bid-wa-link').href = `https://wa.me/${BUILDBRIDGE_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('bid-preview-box').classList.remove('hidden');
+    });
+
+    document.getElementById('bid-copy-btn').addEventListener('click', () => {
+      const text = document.getElementById('bid-wa-text').textContent;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      document.getElementById('bid-copy-feedback').classList.remove('hidden');
+    });
+
+    document.getElementById('post-contract-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const newId = `BB-${Math.floor(110 + Math.random() * 890)}`;
+      const minB = Number(document.getElementById('job-budget-min').value);
+      const maxB = Math.max(minB, Number(document.getElementById('job-budget-max').value));
+      const curr = document.getElementById('job-currency').value;
+
+      const item = {
+        id: newId,
+        title: document.getElementById('job-title').value.trim(),
+        category: document.getElementById('job-category').value,
+        location: document.getElementById('job-location').value.trim(),
+        originalCurrency: curr,
+        budgetMin: minB,
+        budgetMax: maxB,
+        urgency: document.getElementById('job-urgency').value,
+        clientType: document.getElementById('job-client-type').value,
+        posted: 'Just now',
+        deadline: 'Flexible',
+        status: 'Open',
+        description: document.getElementById('job-description').value.trim(),
+        clientName: document.getElementById('client-name').value.trim(),
+        clientPhone: document.getElementById('client-phone').value.trim(),
+        clientEmail: document.getElementById('client-email').value.trim() || 'Not provided',
+        exactLocation: document.getElementById('job-exact-location').value.trim() || document.getElementById('job-location').value.trim()
+      };
+
+      contracts.unshift(item);
+      safeWriteJSON(CONTRACTS_STORAGE_KEY, contracts);
+      resetFilters();
+
+      const waMsg = encodeURIComponent(
+        `Hello BuildBridge! New contract posted:\n• ${item.id}: ${item.title}\n• Category: ${item.category}\n• Budget: ${formatMoney(minB, curr)} – ${formatMoney(maxB, curr)}\n• Client: ${item.clientName} (${item.clientPhone})`
+      );
+      document.getElementById('post-wa-link').href = `https://wa.me/${BUILDBRIDGE_WHATSAPP_NUMBER}?text=${waMsg}`;
+      document.getElementById('post-success-box').classList.remove('hidden');
+      this.reset();
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderContracts);
+    document.getElementById('origin-currency-select').addEventListener('change', renderContracts);
+    document.getElementById('category-select').addEventListener('change', (e) => selectCategory(e.target.value));
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function copyMomoNumber() {
+      copyTextSafe('+233257751026');
+      const toast = document.getElementById('momo-copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function openOperatorModal() {
+      document.getElementById('operator-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (operatorUnlocked) renderOperatorDesk();
+    }
+
+    function closeOperatorModal() {
+      document.getElementById('operator-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function unlockOperatorDesk() {
+      const pin = (document.getElementById('operator-pin-input').value || '').trim();
+      const err = document.getElementById('operator-pin-error');
+      if (pin === OPERATOR_PIN) {
+        operatorUnlocked = true;
+        err.classList.add('hidden');
+        document.getElementById('operator-lock-screen').classList.add('hidden');
+        document.getElementById('operator-panel').classList.remove('hidden');
+        renderOperatorDesk();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function renderOperatorDesk() {
+      const sel = document.getElementById('op-contract-select');
+      sel.innerHTML = contracts.map(c => `<option value="${c.id}">${c.id} — ${c.title.slice(0, 32)}</option>`).join('');
+      const current = contracts.find(c => c.id === sel.value) || contracts[0];
+      if (current) document.getElementById('op-status-select').value = current.status || 'Open';
+
+      const pendingWrap = document.getElementById('op-pending-list');
+      if (pendingProducts.length === 0) {
+        pendingWrap.innerHTML = '<p class="text-slate-500">No pending products.</p>';
+      } else {
+        pendingWrap.innerHTML = pendingProducts.map((p, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-amberBuild-200">
+            <span class="truncate font-semibold text-navy-900">${p.name} (${p.momoRef || 'No ref'})</span>
+            <button type="button" onclick="approvePendingProduct(${idx})" class="px-3 py-1 rounded-md bg-emeraldTrust-600 text-white font-bold cursor-pointer">Approve</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function applyOperatorContractUpdate() {
+      const id = document.getElementById('op-contract-select').value;
+      const status = document.getElementById('op-status-select').value;
+      const target = contracts.find(c => c.id === id);
+      if (target) {
+        target.status = status;
+        safeWriteJSON(CONTRACTS_STORAGE_KEY, contracts);
+        renderContracts();
+      }
+      const code = `${id}-PAID`;
+      copyTextSafe(code);
+      document.getElementById('op-code-output').textContent = `Saved (${status}). Unlock code copied: ${code}`;
+    }
+
+    function approvePendingProduct(idx) {
+      const [item] = pendingProducts.splice(idx, 1);
+      if (!item) return;
+      item.stockStatus = 'Verified Paid';
+      featuredProducts.unshift(item);
+      safeWriteJSON(PENDING_PRODUCTS_STORAGE_KEY, pendingProducts);
+      safeWriteJSON(FEATURED_PRODUCTS_STORAGE_KEY, featuredProducts);
+      renderFeaturedProducts();
+      renderOperatorDesk();
+    }
+
+    function copyQuickReply(msg) {
+      copyTextSafe(msg);
+      const toast = document.getElementById('op-reply-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function exportBuildBridgeBackup() {
+      const payload = JSON.stringify({ contracts, featuredProducts, pendingProducts, unlocked: [...unlockedContractIds] }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `buildbridge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBuildBridgeBackup(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.contracts)) { contracts = data.contracts; safeWriteJSON(CONTRACTS_STORAGE_KEY, contracts); }
+          if (Array.isArray(data.featuredProducts)) { featuredProducts = data.featuredProducts; safeWriteJSON(FEATURED_PRODUCTS_STORAGE_KEY, featuredProducts); }
+          if (Array.isArray(data.pendingProducts)) { pendingProducts = data.pendingProducts; safeWriteJSON(PENDING_PRODUCTS_STORAGE_KEY, pendingProducts); }
+          if (Array.isArray(data.unlocked)) { unlockedContractIds = new Set(data.unlocked); safeWriteJSON(UNLOCKED_STORAGE_KEY, [...unlockedContractIds]); }
+          renderFeaturedProducts();
+          renderContracts();
+          renderOperatorDesk();
+        } catch {}
+      };
+      reader.readAsText(file);
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    loadCachedFxRate();
+    renderProductFilterPills();
+    renderFeaturedProducts();
+    renderCategoryPills();
+    refreshAllCurrencyDisplays();
+    window.updateBuildBridgeFxRate();
+  </script>
+</body>
+</html>
